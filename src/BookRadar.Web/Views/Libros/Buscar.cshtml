@@ -1,0 +1,26 @@
+@model BookRadar.Web.ViewModels.BuscarAutorInput
+
+@{
+    ViewData["Title"] = "Buscar por autor";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <form asp-action="Buscar" method="post" class="row gy-2 gx-3 align-items-center">
+        <div class="col-auto">
+            <label asp-for="Autor" class="form-label">Autor</label>
+            <input asp-for="Autor" class="form-control" placeholder="Ej: Gabriel García Márquez" />
+            <span asp-validation-for="Autor" class="text-danger"></span>
+        </div>
+        <div class="col-auto mt-4">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a asp-action="Historial" class="btn btn-secondary">Ver historial</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+

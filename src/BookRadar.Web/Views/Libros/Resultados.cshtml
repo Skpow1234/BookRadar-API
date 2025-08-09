@@ -1,0 +1,40 @@
+@model List<BookRadar.Web.ViewModels.LibroViewModel>
+
+@{
+    ViewData["Title"] = "Resultados";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">No se encontraron resultados.</div>
+        <a asp-action="Buscar" class="btn btn-link">Volver</a>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Año</th>
+                    <th>Editorial</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Titulo</td>
+                    <td>@item.AnioPublicacion</td>
+                    <td>@item.Editorial</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        <a asp-action="Buscar" class="btn btn-link">Nueva búsqueda</a>
+        <a asp-action="Historial" class="btn btn-secondary">Ver historial</a>
+    }
+</div>
+
+

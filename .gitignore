@@ -1,0 +1,53 @@
+# OS/Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.code-workspace
+
+# .NET build output
+**/bin/
+**/obj/
+artifacts/
+publish/
+out/
+
+# Tests & coverage
+TestResults/
+*.coverage*
+*.coveragexml
+.coverage/
+coverage/
+
+# User-specific
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.rsuser
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+.nuget/NuGet.Config
+
+# Logs
+*.log
+logs/
+
+# EF / App settings
+# Keep migrations; ignore local-only settings
+appsettings.*.local.json
+
+# Other tools
+_ReSharper.Caches/
+StyleCop.Cache
+
+

@@ -1,0 +1,66 @@
+@model List<BookRadar.Web.ViewModels.HistorialViewModel>
+
+@{
+    ViewData["Title"] = "Historial";
+}
+
+<div class="container mt-4">
+    <div class="d-flex align-items-center mb-3">
+        <h2 class="me-3 mb-0">@ViewData["Title"]</h2>
+        <span class="badge bg-primary">Total: @ViewBag.Total</span>
+    </div>
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">Sin registros aún.</div>
+        <a asp-action="Buscar" class="btn btn-link">Volver</a>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Autor</th>
+                    <th>Título</th>
+                    <th>Año</th>
+                    <th>Editorial</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.FechaConsulta.ToLocalTime()</td>
+                    <td>@item.Autor</td>
+                    <td>@item.Titulo</td>
+                    <td>@item.AnioPublicacion</td>
+                    <td>@item.Editorial</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-between align-items-center">
+            <a asp-action="Buscar" class="btn btn-link">Nueva búsqueda</a>
+
+            <nav>
+                <ul class="pagination mb-0">
+                    @{
+                        var currentPage = (int)(ViewBag.Page ?? 1);
+                        var currentPageSize = (int)(ViewBag.PageSize ?? 10);
+                        var total = (int)(ViewBag.Total ?? 0);
+                        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)currentPageSize));
+                    }
+                    <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Historial" asp-route-page="@(currentPage - 1)" asp-route-pageSize="@currentPageSize">Anterior</a>
+                    </li>
+                    <li class="page-item disabled"><span class="page-link">Página @currentPage de @totalPages</span></li>
+                    <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Historial" asp-route-page="@(currentPage + 1)" asp-route-pageSize="@currentPageSize">Siguiente</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    }
+</div>
+
+
